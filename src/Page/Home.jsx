@@ -56,17 +56,21 @@ const Home = () => {
             >
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
                     {stats.map((stat, index) => (
-                        <div key={index} className="flex flex-col items-center text-center p-3 rounded-xl hover:bg-white/5 transition-all duration-300">
-                            <div className="mb-2 p-2.5 rounded-full bg-white/5">
+                        <motion.div
+                            key={index}
+                            whileHover={{ scale: 1.05 }}
+                            className="flex flex-col items-center text-center p-3 rounded-xl hover:bg-white/8 transition-all duration-300 cursor-default group"
+                        >
+                            <div className="mb-2 p-2.5 rounded-full bg-white/5 group-hover:bg-[var(--color-primary)]/10 group-hover:shadow-[0_0_12px_rgba(var(--color-primary-rgb),0.3)] transition-all duration-300">
                                 {stat.icon}
                             </div>
-                            <span className="text-2xl md:text-3xl font-extrabold text-white tracking-wide">
+                            <span className="text-2xl md:text-3xl font-extrabold text-white tracking-wide group-hover:text-[var(--color-primary)] transition-colors duration-300">
                                 {stat.count}
                             </span>
                             <span className="text-xs md:text-sm text-gray-400 mt-1 font-medium">
                                 {stat.label}
                             </span>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </motion.section>

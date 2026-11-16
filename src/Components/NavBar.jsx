@@ -4,6 +4,7 @@ import {
     AiOutlineFundProjectionScreen,
     AiOutlineUser,
     AiOutlineMail,
+    AiOutlineSafetyCertificate,
 } from "react-icons/ai";
 import { BsBriefcase } from "react-icons/bs";
 import { CgFileDocument } from "react-icons/cg";
@@ -25,6 +26,7 @@ const navItems = [
     { name: 'PROJECTS', path: '/projects', icon: <AiOutlineFundProjectionScreen size={18} /> },
     { name: 'CLIENTS', path: '/clients', icon: <BsBriefcase size={18} /> },
     { name: 'RESUME', path: '/resume', icon: <CgFileDocument size={18} /> },
+    { name: 'CERTIFICATE', path: '/certificate', icon: <AiOutlineSafetyCertificate size={18} /> },
     { name: 'CONTACT', path: '/contact', icon: <AiOutlineMail size={18} /> },
 ];
 

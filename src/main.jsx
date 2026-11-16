@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense, lazy } from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 import {
@@ -6,14 +6,17 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import LayOut from './LayOut/LayOut';
-import Home from './Page/Home';
-import About from './Page/About';
-import Projects from './Page/Projects';
-import Resume from './Page/Resume';
-import NotFound from './Page/NotFound';
-import Clients from './Page/Clients';
-import Contact from './Page/Contact';
+import Loading from './Components/Loading';
 import { HelmetProvider } from 'react-helmet-async';
+
+const Home = lazy(() => import('./Page/Home'));
+const About = lazy(() => import('./Page/About'));
+const Projects = lazy(() => import('./Page/Projects'));
+const Resume = lazy(() => import('./Page/Resume'));
+const NotFound = lazy(() => import('./Page/NotFound'));
+const Clients = lazy(() => import('./Page/Clients'));
+const Contact = lazy(() => import('./Page/Contact'));
+const Certificate = lazy(() => import('./Page/Certificate'));
 
 const router = createBrowserRouter([
   {
@@ -41,6 +44,10 @@ const router = createBrowserRouter([
         element: <Contact></Contact>,
       },
       {
+        path: "/certificate",
+        element: <Certificate></Certificate>,
+      },
+      {
         path: "/resume",
         element: <Resume></Resume>,
       },
@@ -54,9 +61,9 @@ const router = createBrowserRouter([
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <HelmetProvider>
-
-      <RouterProvider router={router} />
+      <Suspense fallback={<Loading />}>
+        <RouterProvider router={router} />
+      </Suspense>
     </HelmetProvider>
-    
   </React.StrictMode>,
 )

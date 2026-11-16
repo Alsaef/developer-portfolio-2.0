@@ -1,10 +1,12 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { 
     AiFillGithub, 
     AiFillLinkedin, 
     AiFillFacebook,
     AiOutlineMail,
-    AiOutlinePhone
+    AiOutlinePhone,
+    AiOutlineArrowUp
 } from 'react-icons/ai';
 
 const socialLinks = [
@@ -27,6 +29,7 @@ const socialLinks = [
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
+    const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return (
         <footer className="relative mt-16 overflow-hidden bg-black text-gray-300 border-t border-white/10">
@@ -42,7 +45,7 @@ const Footer = () => {
                             A S RATUL
                         </h2>
                         <p className="mt-2 text-[var(--color-primary)] font-medium tracking-wide">
-                            Frontend Web Developer
+                            MERN STACK Web Developer
                         </p>
                     </div>
 
@@ -93,6 +96,20 @@ const Footer = () => {
                     <p>© {currentYear} Md. Al Saef Ratul. All rights reserved.</p>
                     <p>Built with <span className="text-red-500 animate-pulse">❤</span> in React</p>
                 </div>
+            </div>
+
+            {/* Back to Top */}
+            <div className="flex justify-center mt-4 pb-2">
+                <motion.button
+                    onClick={scrollToTop}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="group flex items-center gap-2 px-5 py-2 rounded-full border border-[var(--color-primary)]/30 text-[var(--color-primary)] text-sm font-medium hover:bg-[var(--color-primary)]/10 hover:border-[var(--color-primary)]/60 transition-all duration-300"
+                    aria-label="Back to top"
+                >
+                    <AiOutlineArrowUp className="group-hover:-translate-y-0.5 transition-transform duration-300" />
+                    Back to Top
+                </motion.button>
             </div>
         </footer>
     );

@@ -11,7 +11,7 @@ const projectsData = [
         category: "MERN Stack",
         tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
         description: "A fully open-source vocabulary learning platform built with the MERN stack. Designed to make language learning engaging, it features interactive multiple-choice testing, real-time scoring, and comprehensive user feedback. Built entirely with core React principles, Node.js, Express, and MongoDB.",
-        imgPath: "https://raw.githubusercontent.com/Alsaef/image/refs/heads/main/Macbook-Air-english-window-eight.vercel.app.png",
+        imgPath: "https://raw.githubusercontent.com/Alsaef/image/refs/heads/main/Macbook-Air-english-window-eight.vercel.app%20(2).png",
         ghLink: "https://github.com/Alsaef/english-window",
         demoLink: "https://english-window-eight.vercel.app/"
     },

@@ -2,10 +2,16 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import ProjectCard from '../Components/ProjectCard';
-import ParticlesBackground from '../Components/ParticlesBackground';
 
 // Extracted data for cleaner JSX and easier future updates
 const clientProjectsData = [
+    {
+        title: "Sarail 1 to 99 Plus Shop",
+        description: "Sarail 1 to 99 Plus Shop is a modern full-stack e-commerce platform offering household, kitchen, and daily essentials with nationwide Cash on Delivery. Features dynamic location-based shipping calculations, automated Steadfast Courier API integration with real-time webhook status updates, an admin order management dashboard, and dynamic PHP Open Graph generation for SEO and social previews. Built with React.js, Tailwind CSS, Node.js, Express, and MongoDB.",
+        imgPath: "https://github.com/Alsaef/image/blob/main/Macbook-Air-sarail1to99plus-shop.com.png?raw=true",
+        ghLink: "",
+        demoLink: "https://sarail1to99plus-shop.com/"
+    },
     {
         title: "3MI STUDIO",
         description: "Studio 3 Marketing is a full-service creative agency building results-oriented digital experiences for high-growth businesses. Clients partner with the studio to receive custom website design, performance marketing, brand strategy, and video production. Built with modern, high-performance technologies like React, Next.js, GSAP, and Contentful.",
@@ -85,11 +91,6 @@ const Clients = () => {
                 <meta name="twitter:image" content="https://developer-ratul.netlify.app/assets/my-bg-02d338d3.png" />
             </Helmet>
             
-            {/* Fixed Background */}
-            <div className="absolute inset-0 z-0">
-                <ParticlesBackground />
-            </div>
-
             <div className="relative z-10 max-w-7xl mx-auto px-6 mt-28">
                 {/* Header Section */}
                 <motion.div 

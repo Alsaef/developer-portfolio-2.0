@@ -83,8 +83,14 @@ const Hero = () => {
                     className="flex-1 flex justify-center md:justify-end w-full"
                 >
                     <div className="relative group">
-                        {/* Soft ambient glow behind the original image shape */}
-                        <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-primary)] to-white blur-2xl opacity-20 group-hover:opacity-40 transition duration-700"></div>
+                        {/* Animated spinning gradient ring */}
+                        <motion.div
+                            animate={{ rotate: 360 }}
+                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                            className="absolute inset-[-12px] rounded-full bg-gradient-to-tr from-[var(--color-primary)] via-transparent to-sky-400 opacity-25 blur-sm pointer-events-none"
+                        />
+                        {/* Soft ambient glow */}
+                        <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-primary)] to-white blur-2xl opacity-15 group-hover:opacity-30 transition duration-700 pointer-events-none" />
                         
                         {/* Floating animation for the image */}
                         <motion.div
@@ -93,7 +99,9 @@ const Hero = () => {
                         >
                             <img 
                                 src={homeHero} 
-                                alt="Al Saef Ratul" 
+                                alt="Al Saef Ratul"
+                                fetchpriority="high"
+                                decoding="async"
                                 className="relative w-[250px] md:w-[350px] lg:w-[420px] object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-105"
                             />
                         </motion.div>

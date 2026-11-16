@@ -65,6 +65,18 @@ const MainSection = () => {
                                 I am passionate about sticking to the core fundamentals of web development and leveraging modern tools (like VS Code Insiders on Linux environments) to write clean, highly efficient code.
                             </span>
                         </p>
+
+                        {/* Tech Stack Pills */}
+                        <div className="flex flex-wrap gap-2 mt-6">
+                            {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'Tailwind CSS', 'Next.js', 'REST APIs'].map((tech) => (
+                                <span
+                                    key={tech}
+                                    className="px-3 py-1 text-xs font-semibold rounded-full border border-[var(--color-primary)]/40 text-[var(--color-primary)] bg-[var(--color-primary)]/5 hover:bg-[var(--color-primary)]/15 hover:border-[var(--color-primary)]/70 transition-all duration-200 cursor-default select-none"
+                                >
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
                     </motion.div>
 
                     {/* Image Section */}

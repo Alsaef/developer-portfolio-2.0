@@ -12,13 +12,13 @@ const ParticlesBackground = () => {
     background: {
       color: "#000000",
     },
-    fpsLimit: 120,
+    fpsLimit: 60,
     particles: {
       number: {
-        value: 120, // Optimized density for smooth hover performance
+        value: 60, // Optimized density for smooth hover performance
         density: {
           enable: true,
-          value_area: 1200,
+          value_area: 900,
         },
       },
       color: {
