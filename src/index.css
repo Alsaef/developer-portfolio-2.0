@@ -1,86 +1,185 @@
-@import "keep-react/css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-   
-    --color-primary: #C770F0;
-    --color-secondary: #FFFFFF;
+  --color-primary: #C770F0;
+  --color-primary-rgb: 199, 112, 240;
+  --color-accent-solid: #8b2fc9;
+  --color-accent-solid-hover: #7c25b8;
+  --color-secondary: #FFFFFF;
+  --color-bg: #0b0b12;
+  --tertiary: #a844da;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
+}
 
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(199, 112, 240, 0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 90%, rgba(139, 47, 201, 0.08), transparent);
+  color: var(--color-secondary);
+  overflow-x: clip;
+  line-height: 1.6;
+}
 
+/* Global accessible focus ring */
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility (preserves accessibility tree & reveals on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
 
 #tsparticles {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -1; /* Keeps particles in the background */
+  z-index: 0;
+  pointer-events: none;
 }
 
-/* firefox */
+/* Custom scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var( --color-primary) var( --color-secondary);
+  scrollbar-color: var(--color-primary) #161424;
 }
 
-
-/* Chrome, Edge, and Safari */
-
 *::-webkit-scrollbar {
-  width: 17px;
+  width: 10px;
 }
 
 *::-webkit-scrollbar-track {
-  background: var(--color-secondary);
-  border-radius: 5px;
+  background: #161424;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: var( --color-primary);
-  border-radius: 14px;
-  border: 3px solid var(--color-secondary);
+  background-color: var(--color-primary);
+  border-radius: 9999px;
+  border: 2px solid #161424;
 }
 
-::-webkit-scrollbar-thumb:hover {
+*::-webkit-scrollbar-thumb:hover {
   background-color: var(--tertiary);
 }
 
-
-/* anuimated hand */
+/* Reduced-motion-safe CSS animations */
 .wave {
-  animation-name: wave-animation; /* Refers to the name of your @keyframes element below */
-  animation-duration: 2.1s; /* Change to speed up or slow down */
-  animation-iteration-count: infinite; /* Never stop waving :) */
-  transform-origin: 70% 70%; /* Pivot around the bottom-left palm */
   display: inline-block;
+  transform-origin: 70% 70%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave {
+    animation: wave-animation 2.2s infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 5s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 24s linear infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.55s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
 }
 
 @keyframes wave-animation {
-  0% {
-    transform: rotate(0deg);
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
-  10% {
-    transform: rotate(14deg);
-  } /* The following five values can be played with to make the waving more or less extreme */
-  20% {
-    transform: rotate(-8deg);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
-  30% {
-    transform: rotate(14deg);
-  }
-  40% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  60% {
-    transform: rotate(0deg);
-  } /* Reset for the last half to pause */
-  100% {
-    transform: rotate(0deg);
-  }
+}
+
+/* Form validation after interaction (:user-invalid + fallback) */
+.form-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #f87171;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.form-control:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+/* Native <dialog> mobile navigation drawer */
+.Drawer {
+  --drawer-width: min(20rem, 84dvw, 100dvw - 24px);
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  overscroll-behavior: contain;
+}
+
+.Drawer::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.Drawer-sheet {
+  width: var(--drawer-width);
+  height: 100svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }

@@ -1,86 +1,70 @@
-import React from 'react';
+import { lazy } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import Hero from '../Components/Hero';
-import MainSection from '../Components/MainSection';
-import MailBox from '../Components/MailBox';
-import { BsCodeSlash, BsFolderCheck, BsStarFill, BsAward } from 'react-icons/bs';
+import DeferredSection from '../Components/DeferredSection';
 
-const stats = [
-    { icon: <BsFolderCheck className="text-[var(--color-primary)] text-2xl" />, count: "15+", label: "Projects Completed" },
-    { icon: <BsCodeSlash className="text-sky-400 text-2xl" />, count: "MERN", label: "Core Stack Fluency" },
-    { icon: <BsStarFill className="text-yellow-400 text-2xl" />, count: "100%", label: "Client Satisfaction" },
-    { icon: <BsAward className="text-emerald-400 text-2xl" />, count: "1+ Year", label: "Practical Experience" },
-];
+const Skill = lazy(() => import('../Components/Skill'));
+const ProjectsShowcase = lazy(() => import('../Components/ProjectsShowcase'));
+const MainSection = lazy(() => import('../Components/MainSection'));
+const ServicesSection = lazy(() => import('../Components/ServicesSection'));
+const MailBox = lazy(() => import('../Components/MailBox'));
 
 const Home = () => {
-    return (
-        <div>
-            <Helmet>
-                <title>AL SAEF RATUL | Frontend & MERN Stack Web Developer Portfolio</title>
-                <meta
-                    name="description"
-                    content="Official portfolio of Md. Al Saef Ratul - Frontend React.js & MERN Stack Developer. Explore high-performance web applications, client projects, and contact for hiring or collaborations."
-                />
-                <link rel="canonical" href="https://developer-ratul.netlify.app/" />
+  return (
+    <div>
+      <Helmet>
+        <title>Al Saef Ratul | MERN Stack Developer, Dhaka</title>
+        <meta
+          name="description"
+          content="Al Saef Ratul — MERN Stack & React developer in Dhaka building fast, modern, production-ready web apps and e-commerce sites for businesses and startups."
+        />
+        <link rel="canonical" href="https://developer-ratul.netlify.app/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Al Saef Ratul | MERN Stack Developer, Dhaka" />
+        <meta
+          property="og:description"
+          content="Al Saef Ratul — MERN Stack & React developer in Dhaka building fast, modern, production-ready web apps and e-commerce sites for businesses and startups."
+        />
+        <meta property="og:url" content="https://developer-ratul.netlify.app/" />
+        <meta property="og:image" content="https://developer-ratul.netlify.app/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Al Saef Ratul | MERN Stack Developer, Dhaka" />
+        <meta
+          name="twitter:description"
+          content="Al Saef Ratul — MERN Stack & React developer in Dhaka building fast, modern, production-ready web apps and e-commerce sites for businesses and startups."
+        />
+        <meta name="twitter:image" content="https://developer-ratul.netlify.app/og-image.jpg" />
+      </Helmet>
 
-                {/* Open Graph */}
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content="AL SAEF RATUL | Frontend & MERN Stack Web Developer" />
-                <meta
-                    property="og:description"
-                    content="Explore modern web applications, interactive interfaces, and full-stack solutions built by Md. Al Saef Ratul."
-                />
-                <meta property="og:url" content="https://developer-ratul.netlify.app/" />
-                <meta property="og:image" content="https://developer-ratul.netlify.app/assets/my-bg-02d338d3.png" />
+      {/* 1. Hero (eager, above-the-fold) */}
+      <Hero />
 
-                {/* Twitter */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="AL SAEF RATUL | Frontend & MERN Stack Web Developer" />
-                <meta
-                    name="twitter:description"
-                    content="Explore modern web applications and interactive solutions built by Md. Al Saef Ratul."
-                />
-                <meta name="twitter:image" content="https://developer-ratul.netlify.app/assets/my-bg-02d338d3.png" />
-            </Helmet>
+      {/* 2. Skills (strip / category cards) */}
+      <DeferredSection anchorId="skills" minHeight="320px">
+        <Skill />
+      </DeferredSection>
 
-            <Hero />
+      {/* 3. Projects (Featured 3 + Filterable Grid) */}
+      <DeferredSection anchorId="projects" minHeight="600px">
+        <ProjectsShowcase />
+      </DeferredSection>
 
-            {/* Interactive Highlights & Stats Banner */}
-            <motion.section 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="max-w-6xl mx-auto px-6 mt-12 relative z-10"
-            >
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 shadow-xl">
-                    {stats.map((stat, index) => (
-                        <motion.div
-                            key={index}
-                            whileHover={{ scale: 1.05 }}
-                            className="flex flex-col items-center text-center p-3 rounded-xl hover:bg-white/8 transition-all duration-300 cursor-default group"
-                        >
-                            <div className="mb-2 p-2.5 rounded-full bg-white/5 group-hover:bg-[var(--color-primary)]/10 group-hover:shadow-[0_0_12px_rgba(var(--color-primary-rgb),0.3)] transition-all duration-300">
-                                {stat.icon}
-                            </div>
-                            <span className="text-2xl md:text-3xl font-extrabold text-white tracking-wide group-hover:text-[var(--color-primary)] transition-colors duration-300">
-                                {stat.count}
-                            </span>
-                            <span className="text-xs md:text-sm text-gray-400 mt-1 font-medium">
-                                {stat.label}
-                            </span>
-                        </motion.div>
-                    ))}
-                </div>
-            </motion.section>
+      {/* 4. About (Story + Highlight List + Avatar) */}
+      <DeferredSection anchorId="about" minHeight="420px">
+        <MainSection />
+      </DeferredSection>
 
-            <MainSection />
+      {/* 5. Experience / Services */}
+      <DeferredSection anchorId="services" minHeight="260px">
+        <ServicesSection />
+      </DeferredSection>
 
-            {/* Mail Send Box on Home Page */}
-            <MailBox />
-        </div>
-    );
+      {/* 6. Contact */}
+      <DeferredSection anchorId="contact" minHeight="520px">
+        <MailBox />
+      </DeferredSection>
+    </div>
+  );
 };
 
 export default Home;

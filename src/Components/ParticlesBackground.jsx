@@ -1,99 +1,64 @@
-import { useCallback } from "react";
-import Particles from "react-tsparticles";
-import { loadFull } from "tsparticles";
+import { lazy, Suspense, useEffect, useState } from 'react';
+
+const ParticlesCanvas = lazy(() => import('./ParticlesCanvas'));
 
 const ParticlesBackground = () => {
-  const particlesInit = useCallback(async (engine) => {
-    // loadFull initializes all standard features, shapes, and interactions
-    await loadFull(engine);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (mobileQuery.matches || motionQuery.matches) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    let idleId = null;
+    let fallbackTimer = null;
+
+    const triggerLoad = () => {
+      if (!cancelled && !mobileQuery.matches && !motionQuery.matches) {
+        setShouldLoad(true);
+      }
+    };
+
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(triggerLoad, { timeout: 2500 });
+    } else {
+      fallbackTimer = window.setTimeout(triggerLoad, 1500);
+    }
+
+    const handleChange = () => {
+      if (mobileQuery.matches || motionQuery.matches) {
+        setShouldLoad(false);
+      }
+    };
+
+    mobileQuery.addEventListener('change', handleChange);
+    motionQuery.addEventListener('change', handleChange);
+
+    return () => {
+      cancelled = true;
+      if (idleId !== null && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+      }
+      mobileQuery.removeEventListener('change', handleChange);
+      motionQuery.removeEventListener('change', handleChange);
+    };
   }, []);
 
-  const particlesOptions = {
-    background: {
-      color: "#000000",
-    },
-    fpsLimit: 60,
-    particles: {
-      number: {
-        value: 60, // Optimized density for smooth hover performance
-        density: {
-          enable: true,
-          value_area: 900,
-        },
-      },
-      color: {
-        // Blends standard white with your primary theme color
-        value: ["#ffffff", "#c084f5"],
-      },
-      size: {
-        value: { min: 1, max: 2.5 }, // Dynamic sizes for depth
-      },
-      move: {
-        enable: true,
-        speed: 0.3,
-        direction: "none",
-        random: true,
-        outModes: {
-          default: "out",
-        },
-      },
-      opacity: {
-        value: { min: 0.1, max: 0.6 },
-        animation: {
-          enable: true,
-          speed: 1,
-          minimumValue: 0.1,
-          sync: false,
-        },
-      },
-      shape: {
-        type: "circle",
-      },
-      // Links are disabled globally but activated specifically on mouse hover
-      links: {
-        enable: true,
-        distance: 150,
-        color: "#c084f5",
-        opacity: 0, 
-        width: 1,
-      },
-    },
-    interactivity: {
-      detectsOn: "window", // Ensures interaction works even if hovering over other transparent divs
-      events: {
-        onHover: {
-          enable: true,
-          mode: "grab", // Draws connecting lines to the cursor
-        },
-        onClick: {
-          enable: true,
-          mode: "push", // Spawns new particles on click
-        },
-        resize: true,
-      },
-      modes: {
-        grab: {
-          distance: 180,
-          links: {
-            opacity: 0.5, // Lines fade in when the cursor gets close
-            color: "#c084f5",
-          },
-        },
-        push: {
-          quantity: 3, // Spawns 3 new particles per click
-        },
-      },
-    },
-    detectRetina: true,
-  };
+  if (!shouldLoad) {
+    return null;
+  }
 
   return (
-    <Particles
-      id="tsparticles"
-      init={particlesInit}
-      options={particlesOptions}
-      className="absolute inset-0 w-full h-full z-[-1]"
-    />
+    <Suspense fallback={null}>
+      <ParticlesCanvas />
+    </Suspense>
   );
 };
 

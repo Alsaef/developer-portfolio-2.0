@@ -1,76 +1,66 @@
-
+import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import ParticlesBackground from '../Components/ParticlesBackground';
 import AppBar from '../Components/NavBar';
 import Footer from '../Components/Footer';
 import Scroll from '../Components/Scroll';
-import { useEffect, useState } from 'react';
-import Loading from '../Components/Loading';
 import ReactGA from '../analytics';
-import { Helmet } from 'react-helmet-async';
-
-
 
 const LayOut = () => {
-    const location = useLocation()
+  const location = useLocation();
 
-    useEffect(() => {
-        ReactGA.send({ hitType: "pageview", page: location.pathname });
-    }, [location])
+  useEffect(() => {
+    ReactGA.send({ hitType: 'pageview', page: location.pathname });
+  }, [location]);
 
+  return (
+    <div className="relative min-h-screen flex flex-col">
+      <Helmet>
+        <title>Al Saef Ratul | MERN Stack Developer, Dhaka</title>
+        <meta
+          name="description"
+          content="Al Saef Ratul — MERN Stack & React developer in Dhaka building fast, modern, production-ready web apps and e-commerce sites for businesses and startups."
+        />
+        <link rel="canonical" href="https://developer-ratul.netlify.app/" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 
-    return (
-        <div>
-            <Helmet>
-                {/* Basic Meta */}
-                <title>AL SAEF RATUL - Portfolio</title>
-                <meta charSet="UTF-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-                <meta
-                    name="description"
-                    content="AL SAEF RATUL · Web Developer (Frontend-React.JS) · 1+ year in Web Application Development, Coding, Programming, Testing, Data Management, Project Management."
-                />
+        <meta property="og:url" content="https://developer-ratul.netlify.app/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Al Saef Ratul | MERN Stack Developer, Dhaka" />
+        <meta
+          property="og:description"
+          content="Al Saef Ratul — MERN Stack & React developer in Dhaka building fast, modern, production-ready web apps and e-commerce sites for businesses and startups."
+        />
+        <meta property="og:image" content="https://developer-ratul.netlify.app/og-image.jpg" />
 
-                {/* Canonical */}
-                <link rel="canonical" href="https://developer-ratul.netlify.app/" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Al Saef Ratul | MERN Stack Developer, Dhaka" />
+        <meta
+          name="twitter:description"
+          content="Al Saef Ratul — MERN Stack & React developer in Dhaka building fast, modern, production-ready web apps and e-commerce sites for businesses and startups."
+        />
+        <meta name="twitter:image" content="https://developer-ratul.netlify.app/og-image.jpg" />
+      </Helmet>
 
-                {/* Favicon */}
-                <link rel="icon" type="image/png" href="/my-bg.png" />
+      <a
+        href="#main-content"
+        className="visually-hidden focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[var(--color-accent-solid)] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
 
-                {/* Open Graph / Facebook */}
-                <meta property="og:url" content="https://developer-ratul.netlify.app/" />
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content="AL SAEF RATUL" />
-                <meta
-                    property="og:description"
-                    content="AL SAEF RATUL · Web Developer (Frontend-React.JS) · 1+ year in Web Application Development, Coding, Programming, Testing, Data Management, Project Management."
-                />
-                <meta
-                    property="og:image"
-                    content="https://developer-ratul.netlify.app/assets/my-bg-02d338d3.png"
-                />
+      <Scroll />
+      <ParticlesBackground />
+      <AppBar />
 
-                {/* Twitter Card */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="AL SAEF RATUL" />
-                <meta
-                    name="twitter:description"
-                    content="AL SAEF RATUL · Web Developer (Frontend-React.JS) · 1+ year in Web Application Development, Coding, Programming, Testing, Data Management, Project Management."
-                />
-                <meta
-                    name="twitter:image"
-                    content="https://developer-ratul.netlify.app/assets/my-bg-02d338d3.png"
-                />
-            </Helmet>
-            <Scroll></Scroll>
-            <ParticlesBackground></ParticlesBackground>
-            <AppBar></AppBar>
-            <div className='min-h-screen'>
-                <Outlet></Outlet>
-            </div>
-            <Footer></Footer>
-        </div>
-    );
+      <main id="main-content" tabIndex={-1} className="flex-1 relative z-10 focus:outline-none">
+        <Outlet />
+      </main>
+
+      <Footer />
+    </div>
+  );
 };
 
 export default LayOut;

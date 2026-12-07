@@ -1,15 +1,21 @@
 /** @type {import('tailwindcss').Config} */
-
-import { keepTheme } from "keep-react/keepTheme";
 const config = {
-    content: [
+  content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        brand: {
+          DEFAULT: '#C770F0',
+          solid: '#8b2fc9',
+          dark: '#7c25b8',
+        },
+      },
+    },
   },
   plugins: [],
-}
+};
 
-export default keepTheme(config);
+export default config;

@@ -1,111 +1,141 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import PropTypes from 'prop-types';
 import {
-    DiJavascript1,
-    DiReact,
-    DiNodejs,
-    DiMongodb,
-    DiPython,
-    DiGit,
-} from "react-icons/di";
-import {
-    SiFirebase,
-    SiNextdotjs,
-    SiExpress,
-    SiHtml5,
-    SiCss3,
-    SiTailwindcss,
-    SiPostman,
-    SiVercel,
-    SiNetlify,
-    SiGithub,
-    SiLinux,
-    SiTypescript,
-    SiVisualstudiocode
-} from "react-icons/si";
+  SiBootstrap,
+  SiCss3,
+  SiExpress,
+  SiFirebase,
+  SiGit,
+  SiGithub,
+  SiGreensock,
+  SiHtml5,
+  SiJavascript,
+  SiJsonwebtokens,
+  SiLinux,
+  SiMongodb,
+  SiMongoose,
+  SiNetlify,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiRedux,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVisualstudiocode,
+} from 'react-icons/si';
+import { AiOutlineApi } from 'react-icons/ai';
+import { BsLayers } from 'react-icons/bs';
+import { TbWebhook } from 'react-icons/tb';
+import { skillCategories, additionalSkills } from '../data/portfolioData';
 
-// Categorized arrays for cleaner rendering and easier future updates
-const skillSet = [
-    { icon: DiJavascript1, name: "JavaScript", color: "text-yellow-400" },
-    { icon: SiTypescript, name: "TypeScript", color: "text-blue-500" },
-    { icon: DiReact, name: "React JS", color: "text-sky-400" },
-    { icon: SiNextdotjs, name: "Next JS", color: "text-white" },
-    { icon: DiNodejs, name: "Node JS", color: "text-green-500" },
-    { icon: SiExpress, name: "Express JS", color: "text-gray-300" },
-    { icon: DiMongodb, name: "MongoDB", color: "text-green-600" },
-    { icon: DiPython, name: "Python", color: "text-blue-500" },
-    { icon: SiHtml5, name: "HTML5", color: "text-orange-500" },
-    { icon: SiCss3, name: "CSS3", color: "text-blue-500" },
-    { icon: SiTailwindcss, name: "Tailwind CSS", color: "text-cyan-400" },
-];
+const skillIconMap = {
+  'React.js': SiReact,
+  'Next.js': SiNextdotjs,
+  JavaScript: SiJavascript,
+  HTML5: SiHtml5,
+  CSS3: SiCss3,
+  'Tailwind CSS': SiTailwindcss,
+  Bootstrap: SiBootstrap,
+  'Context API': BsLayers,
+  GSAP: SiGreensock,
+  'Node.js': SiNodedotjs,
+  'Express.js': SiExpress,
+  'REST APIs': AiOutlineApi,
+  'JWT Auth': SiJsonwebtokens,
+  Firebase: SiFirebase,
+  'Webhook Integrations': TbWebhook,
+  MongoDB: SiMongodb,
+  Mongoose: SiMongoose,
+  Git: SiGit,
+  GitHub: SiGithub,
+  'VS Code': SiVisualstudiocode,
+  Linux: SiLinux,
+  Postman: SiPostman,
+  Vercel: SiVercel,
+  Netlify: SiNetlify,
+  TypeScript: SiTypescript,
+  Python: SiPython,
+  'Redux Toolkit': SiRedux,
+};
 
-const toolSet = [
-    { icon: SiLinux, name: "Linux", color: "text-yellow-500" },
-    { icon: SiVisualstudiocode, name: "VS Code", color: "text-blue-500" },
-    { icon: DiGit, name: "Git", color: "text-orange-600" },
-    { icon: SiGithub, name: "GitHub", color: "text-white" },
-    { icon: SiFirebase, name: "Firebase", color: "text-yellow-500" },
-    { icon: SiPostman, name: "Postman", color: "text-orange-500" },
-    { icon: SiVercel, name: "Vercel", color: "text-white" },
-    { icon: SiNetlify, name: "Netlify", color: "text-teal-400" },
-];
+const SkillChip = ({ name, variant = 'default' }) => {
+  const Icon = skillIconMap[name];
+  const baseClass =
+    variant === 'accent'
+      ? 'border-[var(--color-primary)]/40 text-white bg-[var(--color-primary)]/10'
+      : 'border-white/10 text-gray-200 bg-white/5 hover:border-[var(--color-primary)]/40';
+
+  return (
+    <li
+      className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${baseClass}`}
+    >
+      {Icon && (
+        <Icon
+          className="text-[var(--color-primary)] shrink-0"
+          size={14}
+          aria-hidden="true"
+        />
+      )}
+      <span>{name}</span>
+    </li>
+  );
+};
+
+SkillChip.propTypes = {
+  name: PropTypes.string.isRequired,
+  variant: PropTypes.oneOf(['default', 'accent']),
+};
 
 const Skill = () => {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.1 }
-        }
-    };
+  return (
+    <section id="skills" className="py-12 md:py-16 px-4 sm:px-6 max-w-6xl mx-auto relative z-10">
+      <div className="text-center mb-10">
+        <h2 className="text-2xl md:text-4xl font-bold text-white tracking-wide">
+          Technical <span className="text-[var(--color-primary)]">Skillset</span>
+        </h2>
+        <p className="text-gray-300 text-base mt-2 max-w-xl mx-auto">
+          Technologies I actively use across production client work and full-stack projects.
+        </p>
+      </div>
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-    };
+      {/* Category cards: Frontend / Backend / Database / Tools */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        {skillCategories.map((category) => (
+          <div
+            key={category.title}
+            className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 flex flex-col hover:border-[var(--color-primary)]/40 transition-colors"
+          >
+            <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[var(--color-primary)]" aria-hidden="true" />
+              <span>{category.title}</span>
+            </h3>
+            <ul className="flex flex-wrap gap-2">
+              {category.items.map((skill) => (
+                <SkillChip key={skill} name={skill} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
-    const renderCards = (items) => (
-        <motion.div 
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="flex flex-wrap justify-center gap-6 mt-10"
-        >
-            {items.map((item, index) => (
-                <motion.div
-                    key={index}
-                    variants={itemVariants}
-                    className="group flex flex-col items-center justify-center w-32 h-32 md:w-36 md:h-36 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:-translate-y-2 hover:border-[var(--color-primary)]/50 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(var(--color-primary-rgb),0.2)] transition-all duration-300 cursor-pointer"
-                >
-                    <item.icon className={`text-5xl md:text-6xl ${item.color} group-hover:scale-110 transition-transform duration-300`} />
-                    <p className="text-gray-300 group-hover:text-white text-sm font-medium tracking-wide mt-4 transition-colors duration-300">
-                        {item.name}
-                    </p>
-                </motion.div>
-            ))}
-        </motion.div>
-    );
-
-    return (
-        <section className="mt-32 max-w-6xl mx-auto px-4 relative z-10">
-            {/* Languages & Frameworks Section */}
-            <div className="mb-20">
-                <h2 className="text-white text-3xl md:text-4xl text-center font-bold tracking-wide">
-                    Professional <span className="text-[var(--color-primary)]">Skillset</span>
-                </h2>
-                {renderCards(skillSet)}
-            </div>
-
-            {/* Tools & Platforms Section */}
-            <div>
-                <h2 className="text-white text-3xl md:text-4xl text-center font-bold tracking-wide">
-                    Tools & <span className="text-[var(--color-primary)]">Platforms</span>
-                </h2>
-                {renderCards(toolSet)}
-            </div>
-        </section>
-    );
+      {/* Already learned special / additional skills */}
+      <div className="mt-6 bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="text-center sm:text-left">
+          <h3 className="text-sm font-semibold text-white">Additional &amp; Specialized Skills</h3>
+          <p className="text-xs text-gray-300 mt-0.5">
+            Already learned and ready for production beyond the core MERN stack.
+          </p>
+        </div>
+        <ul className="flex flex-wrap justify-center sm:justify-end gap-2">
+          {additionalSkills.map((item) => (
+            <SkillChip key={item} name={item} variant="accent" />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 };
 
 export default Skill;
