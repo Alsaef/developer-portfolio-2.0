@@ -6,7 +6,6 @@ const Resume = () => {
   const DownloadButton = () => (
     <a
       href="/Al-Saef-Ratul-CV.pdf"
-      download="Al-Saef-Ratul-CV.pdf"
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3 bg-[var(--color-accent-solid)] hover:bg-[var(--color-accent-solid-hover)] text-white font-semibold rounded-xl transition-colors shadow-lg w-full sm:w-auto"
