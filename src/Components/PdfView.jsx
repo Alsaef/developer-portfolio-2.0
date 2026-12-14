@@ -26,7 +26,7 @@ const PdfView = () => {
     <div ref={containerRef} className="flex justify-center mt-8 w-full relative z-10">
       <div className="w-full max-w-4xl bg-white/[0.04] border border-white/10 p-3 md:p-6 rounded-2xl shadow-xl overflow-hidden">
         <Document
-          file="/al-saef-ratut-cv.pdf"
+          file="/Al-Saef-Ratul-CV.pdf"
           className="flex justify-center flex-col items-center"
           loading={
             <div className="flex justify-center items-center h-64">
